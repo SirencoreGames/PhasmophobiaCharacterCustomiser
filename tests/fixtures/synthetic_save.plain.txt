@@ -1,0 +1,134 @@
+{
+	"SaveVersion" : {
+		"__type" : "int",
+		"value" : 3
+	},
+	"PlayersMoney" : {
+		"__type" : "int",
+		"value" : 1234
+	},
+	"playedMaps" : {
+		"__type" : "System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib],[System.Int32, mscorlib]],mscorlib",
+		"value" : {0:5,3:2}
+	},
+	"recentPlayerNames" : {
+		"__type" : "System.Collections.Generic.List`1[[System.String, mscorlib]],mscorlib",
+		"value" : [
+			"Example Player"
+		]
+	},
+	"CardThemeIndex" : {
+		"__type" : "int",
+		"value" : 7
+	},
+	"LocalPlayerOutfit" : {
+		"__type" : "PlayerOutfit,Assembly-CSharp",
+		"value" : {
+		"Items" : {{
+				"low" : 1,
+				"high" : 0
+			}:{
+				"guid" : {
+					"value" : "fd72acb7-ae70-415a-898b-af13a09d4c27"
+				},
+				"materialOption" : 0
+			},{
+				"low" : 4,
+				"high" : 0
+			}:{
+				"guid" : {
+					"value" : "747cc876-7d54-4e6b-bedb-e21575ff97ba"
+				},
+				"materialOption" : 1
+			},{
+				"low" : 8,
+				"high" : 0
+			}:{
+				"guid" : {
+					"value" : "30f79932-b160-4ce5-afa1-b7233b02d435"
+				},
+				"materialOption" : 2
+			},{
+				"low" : 16,
+				"high" : 0
+			}:{
+				"guid" : {
+					"value" : "30f79932-b160-4ce5-afa1-b7233b02d435"
+				},
+				"materialOption" : 2
+			},{
+				"low" : 134217728,
+				"high" : 0
+			}:{
+				"guid" : {
+					"value" : "d305c563-7d12-4fea-8f52-db1d3434791e"
+				},
+				"materialOption" : 0
+			},{
+				"low" : 268435456,
+				"high" : 0
+			}:{
+				"guid" : {
+					"value" : "e6843750-eda4-4146-b60f-218e862a4688"
+				},
+				"materialOption" : 0
+			},{
+				"low" : -2147483648,
+				"high" : 0
+			}:{
+				"guid" : {
+					"value" : "811a9257-ed4b-4e87-aa34-1faa53d11e43"
+				},
+				"materialOption" : 3
+			},{
+				"low" : 0,
+				"high" : 1
+			}:{
+				"guid" : {
+					"value" : "c6c3a29a-8c9c-4127-9543-7475c6603fc4"
+				},
+				"materialOption" : 0
+			},{
+				"low" : 0,
+				"high" : 2
+			}:{
+				"guid" : {
+					"value" : "e0f3e4f1-0000-4000-8000-000000000002"
+				},
+				"materialOption" : 0
+			},{
+				"low" : 0,
+				"high" : 4
+			}:{
+				"guid" : {
+					"value" : "9947a9aa-5a35-49c5-b998-e830c7e683ef"
+				},
+				"materialOption" : 0
+			}
+		},
+		"legacyColour" : 0,
+		"legacyBackground" : 0,
+		"legacyAccent" : 0
+	}
+	},
+	"PlayerWardrobe" : {
+		"__type" : "PlayerWardrobe,Assembly-CSharp",
+		"value" : {
+		"OwnedItems" : [
+			{
+				"value" : "30f79932-b160-4ce5-afa1-b7233b02d435"
+			},			{
+				"value" : "d305c563-7d12-4fea-8f52-db1d3434791e"
+			},			{
+				"value" : "e6843750-eda4-4146-b60f-218e862a4688"
+			},			{
+				"value" : "6215e471-51df-463f-afe7-c8a27685128d"
+			}
+		]
+	}
+	},
+	"ghostKills" : {
+		"__type" : "System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.Int32, mscorlib]],mscorlib",
+		"value" : {"Spirit":1}
+	}
+}

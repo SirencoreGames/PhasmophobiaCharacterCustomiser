@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- No network: fetch/XHR/WebSocket are blocked so save data can never leave this computer. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'">
+<title>Phasmophobia Character Customiser</title>
+<style>
+:root{
+  --bg:#0f1112; --panel:#171a1c; --panel2:#1d2124; --line:#2a2f33; --text:#e7e4dc; --muted:#8d938f;
+  --accent:#a6d98f; --accent-ink:#0f1a0b; --warn:#e0b25c; --bad:#e07a6a; --lock:#5b6166;
+  --r:10px; --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 24px 120px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+h1{font-size:20px;margin:0;letter-spacing:.02em}
+h1 small{display:block;font:500 11px var(--mono);color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.steps{display:flex;gap:6px;font:12px var(--mono);color:var(--muted)}
+.steps span{padding:4px 10px;border:1px solid var(--line);border-radius:99px}
+.steps span.on{border-color:var(--accent);color:var(--accent)}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.btn:hover{border-color:#3d4449}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{padding:4px 10px;font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.notice{border-left:3px solid var(--warn);background:#1f1b13;padding:10px 14px;border-radius:6px;color:#e9dcc0;font-size:13px}
+.notice.ok{border-color:var(--accent);background:#141c12;color:#d6ebcc}
+.notice.bad{border-color:var(--bad);background:#22161403;color:#f1cfc8}
+code,.mono{font-family:var(--mono);font-size:12px}
+#import{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+#import h2{margin:0 0 8px;font-size:16px}
+.path{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:10px 0;word-break:break-all}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#editor{display:none;grid-template-columns:minmax(360px,40%) 1fr;gap:18px}
+#editor.on{display:grid}
+.side{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:14px}
+.preview{background:radial-gradient(ellipse at 50% 30%,#26302a,#101213 72%);border:1px solid var(--line);border-radius:var(--r);position:relative;overflow:hidden}
+#stage{width:100%;height:min(72vh,760px);display:block;cursor:grab}
+#stage:active{cursor:grabbing}
+#stage canvas{width:100%!important;height:100%!important;display:block}
+.pv-tools{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}
+.pv-tools button{background:#0d0f10cc;border:1px solid var(--line);border-radius:7px;padding:5px 10px;font-size:12px}
+.pv-tools button.on{border-color:var(--accent);color:var(--accent)}
+.pv-status{position:absolute;right:12px;bottom:12px;font:11px var(--mono);color:var(--muted);max-width:60%;text-align:right}
+.pv-missing{padding:28px;color:var(--muted);font-size:13px;line-height:1.6}
+.pv-missing b{color:var(--text)}
+.item .ico{width:100%;aspect-ratio:1;border-radius:6px;background:#0e1112 center/cover no-repeat;border:1px solid #0006}
+.item.char .ico{aspect-ratio:.78}
+.item .tags{display:flex;gap:4px;flex-wrap:wrap}
+.tag-eq{font:10px var(--mono);color:var(--accent-ink);background:var(--accent);border-radius:4px;padding:1px 5px}
+.tag-own{font:10px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.tag-lock{font:10px var(--mono);color:#e3c07a;border:1px solid #5a4a2a;border-radius:4px;padding:0 5px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+.preview .tag{position:absolute;left:12px;top:10px;font:11px var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.preview .who{position:absolute;right:12px;top:8px;font-weight:600}
+.status{font:12px var(--mono);color:var(--muted)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{background:none;border:1px solid transparent;border-radius:8px;padding:7px 12px;color:var(--muted)}
+.tabs button.on{background:var(--panel2);border-color:var(--line);color:var(--text)}
+.tabs button .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--warn);margin-left:6px;vertical-align:middle}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.chip{border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:4px 11px;font-size:12px}
+.chip.on{border-color:var(--accent);color:var(--accent)}
+.chip .eq{color:var(--muted);margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.item{position:relative;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px;min-height:92px;display:flex;flex-direction:column;gap:6px}
+.item:hover{border-color:#40484d}
+.item.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.item.locked{opacity:.5;cursor:not-allowed}
+.item .nm{font-weight:600;font-size:13px}
+.item .sub{font-size:11px;color:var(--muted)}
+.item .sw{display:flex;gap:3px;flex-wrap:wrap;margin-top:auto}
+.item .sw i{width:11px;height:11px;border-radius:50%;border:1px solid #0006;display:block}
+.item .badge{position:absolute;top:8px;right:8px;font:10px var(--mono);color:var(--muted)}
+.item img.thumb{width:100%;aspect-ratio:1;object-fit:contain;border-radius:6px;background:#0003}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.opt{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:5px 10px 5px 6px;font-size:12px}
+.opt i{width:18px;height:18px;border-radius:5px;border:1px solid #0007;display:block}
+.opt.on{border-color:var(--accent)}
+.sec{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.changes{font-size:12px;max-height:220px;overflow:auto}
+.changes div{padding:5px 0;border-bottom:1px dashed var(--line)}
+.changes b{color:var(--accent);font-weight:500}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0d0f10ee;backdrop-filter:blur(6px);border-top:1px solid var(--line);display:none}
+.bar.on{display:block}
+.bar .in{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar .grow{flex:1}
+label.chk{display:flex;gap:7px;align-items:center;font-size:12px;color:var(--muted)}
+.presets .p{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.presets .p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast{position:fixed;right:20px;bottom:80px;max-width:420px;display:flex;flex-direction:column;gap:8px;z-index:9}
+#toast div{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:13px;box-shadow:0 8px 24px #0008}
+#toast div.err{border-left-color:var(--bad)}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;max-width:520px;padding:20px}
+dialog::backdrop{background:#000a}
+.foot{margin-top:28px;color:var(--muted);font-size:12px}
+@media (max-width:860px){#import,#editor.on{grid-template-columns:1fr}.side{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><small>Phasmophobia · local save tool</small>Character Customiser</h1>
+    <div class="steps"><span id="st1" class="on">1 Import</span><span id="st2">2 Customise</span><span id="st3">3 Apply</span><span id="st4">4 Launch</span></div>
+  </header>
+
+  <section id="import">
+    <div class="card">
+      <h2>Import your save</h2>
+      <p style="margin:0;color:var(--muted)">Phasmophobia keeps your save here:</p>
+      <div class="path"><code id="savepath">%USERPROFILE%\AppData\LocalLow\Kinetic Games\Phasmophobia</code><button class="btn small" id="copypath">Copy</button></div>
+      <div class="row">
+        <button class="btn primary" id="pickfolder">Locate save folder</button>
+        <button class="btn" id="reopen" hidden>Reopen last folder</button>
+        <button class="btn" id="pickfile">Choose SaveFile.txt…</button>
+        <input type="file" id="fileinput" accept=".txt" hidden>
+      </div>
+      <p class="status" id="fsnote" style="margin-top:10px"></p>
+      <p class="status">Close Phasmophobia before applying changes — the game rewrites the save when it exits.</p>
+    </div>
+    <div class="card">
+      <div class="notice">This application modifies character appearance data only. Users should own the cosmetics they intend to equip. Unowned items may fail to load or be reset by the game. Save modification is unofficial and may carry account-related risks.</div>
+      <ul style="color:var(--muted);font-size:13px;padding-left:18px;margin:12px 0 0">
+        <li>Everything runs in this page. Network access is disabled; your save never leaves your computer.</li>
+        <li>Only the equipped outfit is changed. Ownership, money, progression and statistics are copied through untouched.</li>
+        <li>A backup of the original save is made every time you apply.</li>
+        <li>Cosmetics you haven't unlocked are shown but locked.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="editor">
+    <aside class="side">
+      <div class="preview"><span class="tag">Preview</span><span class="who" id="who"></span>
+        <div id="stage"></div>
+        <div class="pv-tools"><button id="v-full" class="on">Full body</button><button id="v-face">Portrait</button></div>
+        <div class="pv-status" id="pvstatus"></div></div>
+      <div class="card"><div class="status" id="savestatus"></div></div>
+      <div class="card"><div class="sec" style="margin-top:0">Changes</div><div class="changes" id="changes"></div>
+        <div class="row" style="margin-top:10px"><button class="btn small" id="revert">Revert all</button></div></div>
+      <div class="card presets"><div class="sec" style="margin-top:0">Outfit presets</div>
+        <div id="presetlist"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn small" id="savepreset">Save current</button>
+          <button class="btn small" id="exportpresets">Export</button>
+          <button class="btn small" id="importpresets">Import</button>
+          <input type="file" id="presetfile" accept=".json" hidden>
+        </div></div>
+    </aside>
+    <main class="card">
+      <div class="tabs" id="tabs"></div>
+      <div id="panel"></div>
+    </main>
+  </section>
+  <p class="foot">Cosmetic definitions come from <code>catalogue.js</code>; 3D models, textures and icons come from <code>pack/</code>, extracted from your own Phasmophobia install by <code>tools/extract_assets.bat</code>. Not affiliated with Kinetic Games.</p>
+</div>
+
+<div class="bar" id="bar"><div class="in">
+  <span class="status grow" id="barinfo"></span>
+  <label class="chk"><input type="checkbox" id="plaincopy"> Also save an unencrypted copy</label>
+  <button class="btn" id="dlbackup">Download original backup</button>
+  <button class="btn" id="download">Download modified save</button>
+  <button class="btn primary" id="apply">Apply outfit</button>
+  <a class="btn" id="launch" href="steam://rungameid/739630" style="text-decoration:none">Launch Phasmophobia</a>
+</div></div>
+
+<dialog id="confirm"><h3 style="margin-top:0">Apply outfit?</h3><div id="confirmbody" class="changes"></div>
+  <p class="status">The original will be backed up next to it as <code id="bkname"></code>. Make sure Phasmophobia is closed.</p>
+  <div class="row" style="justify-content:flex-end"><button class="btn" value="cancel" id="cno">Cancel</button><button class="btn primary" id="cyes">Write save</button></div></dialog>
+<div id="toast"></div>
+
+<script src="catalogue.js"></script>
+<script src="vendor/three.bundle.js"></script>
+<script src="pack/manifest.js" onerror="void 0"></script>
+<script src="pack/icons.js" onerror="void 0"></script>
+<script src="viewer.js"></script>
+<script src="es3.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

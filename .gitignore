@@ -1,0 +1,10 @@
+# Extracted game assets: generated locally by tools/extract_assets.bat, never committed
+pack/
+# Extractor's private Python environment and logs
+tools/extractor/py312/
+tools/extractor/tools/
+tools/extract_log.txt
+__pycache__/
+# Save files must never be committed
+SaveFile*.txt
+*.backup-*.txt
