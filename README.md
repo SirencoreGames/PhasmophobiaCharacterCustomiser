@@ -16,7 +16,7 @@ Open `index.html` in Chrome or Edge. No server or install is needed.
 
 **3D preview (one-time setup):** double-click `tools\extract_assets.bat`. It finds your Phasmophobia install through Steam, reads its files (read-only), and writes `pack/` next to the app in a few minutes; Python 3 must be installed. The pack contains game assets, so it stays on your computer and shouldn't be redistributed. Save editing works without it.
 
-1. **Locate save folder** and pick `%USERPROFILE%\AppData\LocalLow\Kinetic Games\Phasmophobia`. (In Firefox or Safari, use **Choose SaveFile.txt…** instead.)
+1. **Locate save folder** and pick `%USERPROFILE%\AppData\LocalLow\Kinetic Games\Phasmophobia`. (In Chrome or Edge, use **Choose SaveFile.txt…** instead.)
 2. Pick a base character, then hair, clothing, piercings and so on. Any hairstyle can go on any character. The 3D preview shows the real models; drag to rotate, scroll to zoom, or use Full body / Portrait.
 3. **Apply outfit** (folder mode) or **Download modified save** (file mode). Close the game first.
 4. Launch Phasmophobia.
