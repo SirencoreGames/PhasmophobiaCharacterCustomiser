@@ -4,6 +4,8 @@ Unofficial, local-only character customiser for Phasmophobia: mix any hairstyle,
 
 A standalone, browser-based outfit editor for Phasmophobia saves. No DLL injection, no game patches, no background process. Everything runs locally in the page, and network access is disabled by the page's Content-Security-Policy.
 
+<img width="1896" height="957" alt="Screenshot 2026-12-17 132225" src="https://github.com/user-attachments/assets/1eb26c21-56f6-4730-8a98-17159c201f65" />
+
 **Workflow:** Import Save → Customise Character → Apply Outfit → Launch Phasmophobia
 
 > This application modifies character appearance data only. Users should own the cosmetics they intend to equip. Unowned items may fail to load or be reset by the game. Save modification is unofficial and may carry account-related risks.
